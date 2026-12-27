@@ -94,6 +94,11 @@ export default function App() {
   const timersRef = useRef<number[]>([]);
   const clubMeterRef = useRef(clubMeter);
   clubMeterRef.current = clubMeter;
+  const pendingSpinRef = useRef<{
+    targetIndices: [number, number, number];
+    activeMode: GameMode;
+    usedHold: boolean;
+  } | null>(null);
 
   const clearTimers = useCallback(() => {
     timersRef.current.forEach((id) => window.clearTimeout(id));
@@ -358,6 +363,11 @@ export default function App() {
     setWheelWonValue(null);
     setCanHold(false);
     setSpinningReels(spinFlags);
+    pendingSpinRef.current = {
+      targetIndices,
+      activeMode: mode,
+      usedHold,
+    };
     setStatusMessage(
       mode === 'bovenspel'
         ? 'Bovenspel draait (4 punten inzet)...'
@@ -372,6 +382,7 @@ export default function App() {
       if (!spinFlags[reelIdx]) {
         stoppedCount++;
         if (stoppedCount === 3) {
+          pendingSpinRef.current = null;
           finishSpin(targetIndices, mode, usedHold);
         }
         return;
@@ -399,6 +410,7 @@ export default function App() {
         soundEngine.playReelStop(reelIdx);
         stoppedCount++;
         if (stoppedCount === 3) {
+          pendingSpinRef.current = null;
           finishSpin(targetIndices, mode, usedHold);
         }
       }, stopDelays[reelIdx]);
@@ -414,6 +426,25 @@ export default function App() {
     schedule,
     stopIndices,
   ]);
+
+  const handleStop = useCallback(() => {
+    if (phase === 'spinning' && pendingSpinRef.current) {
+      clearTimers();
+      const { targetIndices, activeMode, usedHold } = pendingSpinRef.current;
+      pendingSpinRef.current = null;
+      setStopIndices(targetIndices);
+      setSpinningReels([false, false, false]);
+      soundEngine.playReelStop(2);
+      finishSpin(targetIndices, activeMode, usedHold);
+      return;
+    }
+
+    if (phase === 'idle' && mode === 'onderspel' && heldReels.some(Boolean)) {
+      setHeldReels([false, false, false]);
+      soundEngine.playHold(false);
+      setStatusMessage('Hold gewist · Druk op START om alle rollen te draaien.');
+    }
+  }, [clearTimers, finishSpin, heldReels, mode, phase]);
 
   const handleToggleMode = useCallback(() => {
     if (phase === 'spinning' || phase === 'wheel_spinning' || pendingWin > 0) {
@@ -663,7 +694,7 @@ export default function App() {
       </header>
 
       {/* Full Cabinet */}
-      <main className="w-full max-w-[980px] rounded-[20px] p-1.5 sm:p-2.5 bg-gradient-to-b from-zinc-700/70 via-zinc-900 to-black shadow-[0_30px_90px_rgba(0,0,0,0.9)]">
+      <main className="w-full max-w-[940px] rounded-2xl shadow-[0_32px_90px_rgba(0,0,0,0.95)]">
         <UpperCabinet
           mode={mode}
           clubMeter={clubMeter}
@@ -691,6 +722,7 @@ export default function App() {
           onMoveToClub={handleMoveToClub}
           onCollect={handleCollect}
           onStart={handleStart}
+          onStop={handleStop}
         />
       </main>
 

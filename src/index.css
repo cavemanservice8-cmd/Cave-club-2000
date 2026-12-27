@@ -9,7 +9,7 @@
 
   body {
     font-family: var(--font-sans);
-    background-color: #08090c;
+    background-color: #0b0c10;
     color: #f4f4f5;
     overflow-x: hidden;
   }
@@ -24,55 +24,73 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Perspective green retro laser grid from Club 2000 marquee & belly glass */
-.retro-laser-grid {
-  background-color: #040907;
-  background-image:
-    linear-gradient(to bottom, rgba(16, 185, 129, 0.25) 1px, transparent 1px),
-    linear-gradient(to right, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
-  background-size: 18px 10px;
-}
-
+/* Perspective green/gold laser grid from the Club 2000 marquee & belly glass */
 .retro-perspective-grid {
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.18), transparent 70%),
+    radial-gradient(ellipse at 50% 0%, rgba(251, 146, 60, 0.25), transparent 65%),
     repeating-linear-gradient(
       to bottom,
-      rgba(16, 185, 129, 0.35) 0px,
-      rgba(16, 185, 129, 0.35) 1px,
+      rgba(52, 211, 153, 0.34) 0px,
+      rgba(52, 211, 153, 0.34) 1px,
       transparent 1px,
-      transparent 9px
+      transparent 8px
     ),
     repeating-linear-gradient(
       90deg,
-      rgba(16, 185, 129, 0.24) 0px,
-      rgba(16, 185, 129, 0.24) 1px,
+      rgba(52, 211, 153, 0.26) 0px,
+      rgba(52, 211, 153, 0.26) 1px,
       transparent 1px,
-      transparent 22px
+      transparent 20px
     ),
-    #030605;
+    #050807;
+}
+
+/* Brushed metallic chrome backing plate visible in the upper & lower glass */
+.chrome-plate {
+  background:
+    linear-gradient(
+      115deg,
+      #b6bec9 0%,
+      #e5e9f0 18%,
+      #9aa3b2 36%,
+      #eef2f6 52%,
+      #9aa3b2 70%,
+      #dce2ea 86%,
+      #8e97a6 100%
+    );
+}
+
+.lower-glass-plate {
+  background:
+    linear-gradient(
+      135deg,
+      #cbd2dc 0%,
+      #eef2f7 32%,
+      #bcc4d0 66%,
+      #e2e7ef 100%
+    );
 }
 
 /* Cylindrical reel shading + glass reflection */
 .reel-window-glass {
   background: linear-gradient(
     to bottom,
-    rgba(20, 16, 10, 0.42) 0%,
-    rgba(255, 250, 235, 0.04) 16%,
+    rgba(20, 16, 10, 0.38) 0%,
+    rgba(255, 250, 235, 0.04) 18%,
     rgba(255, 253, 246, 0.14) 50%,
-    rgba(255, 250, 235, 0.04) 84%,
-    rgba(20, 16, 10, 0.48) 100%
+    rgba(255, 250, 235, 0.04) 82%,
+    rgba(20, 16, 10, 0.44) 100%
   );
 }
 
 .reel-paper {
   background: linear-gradient(
     to right,
-    #e5dec9 0%,
-    #fffdf5 14%,
+    #dfd6be 0%,
+    #fffdf4 14%,
     #fffef9 50%,
-    #fffdf5 86%,
-    #dcd3ba 100%
+    #fffdf4 86%,
+    #d6cbb0 100%
   );
 }
 
@@ -87,7 +105,7 @@
 }
 
 .animate-reel-spin {
-  animation: reelSpinScroll 0.16s linear infinite;
+  animation: reelSpinScroll 0.15s linear infinite;
 }
 
 @keyframes winPulse {
@@ -97,7 +115,7 @@
   }
   50% {
     filter: brightness(1.3);
-    transform: scale(1.06);
+    transform: scale(1.07);
   }
 }
 
@@ -107,10 +125,10 @@
 
 @keyframes buttonLampPulse {
   0%, 100% {
-    box-shadow: 0 0 12px rgba(251, 191, 36, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 14px rgba(251, 191, 36, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.55);
   }
   50% {
-    box-shadow: 0 0 4px rgba(251, 191, 36, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 5px rgba(251, 191, 36, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.2);
   }
 }
 
