@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Barlow Condensed', sans-serif;
+    --font-sans: 'DM Sans', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #08090c;
+    color: #f4f4f5;
+    overflow-x: hidden;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-led {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Perspective green retro laser grid from Club 2000 marquee & belly glass */
+.retro-laser-grid {
+  background-color: #040907;
+  background-image:
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.25) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 185, 129, 0.22) 1px, transparent 1px);
+  background-size: 18px 10px;
+}
+
+.retro-perspective-grid {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.18), transparent 70%),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(16, 185, 129, 0.35) 0px,
+      rgba(16, 185, 129, 0.35) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(16, 185, 129, 0.24) 0px,
+      rgba(16, 185, 129, 0.24) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    #030605;
+}
+
+/* Cylindrical reel shading + glass reflection */
+.reel-window-glass {
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 16, 10, 0.42) 0%,
+    rgba(255, 250, 235, 0.04) 16%,
+    rgba(255, 253, 246, 0.14) 50%,
+    rgba(255, 250, 235, 0.04) 84%,
+    rgba(20, 16, 10, 0.48) 100%
+  );
+}
+
+.reel-paper {
+  background: linear-gradient(
+    to right,
+    #e5dec9 0%,
+    #fffdf5 14%,
+    #fffef9 50%,
+    #fffdf5 86%,
+    #dcd3ba 100%
+  );
+}
+
+/* Spin blur & rapid vertical scroll animation */
+@keyframes reelSpinScroll {
+  0% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-reel-spin {
+  animation: reelSpinScroll 0.16s linear infinite;
+}
+
+@keyframes winPulse {
+  0%, 100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.3);
+    transform: scale(1.06);
+  }
+}
+
+.animate-win-symbol {
+  animation: winPulse 0.55s ease-in-out infinite;
+}
+
+@keyframes buttonLampPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 4px rgba(251, 191, 36, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+}
+
+.animate-lamp-pulse {
+  animation: buttonLampPulse 0.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reel-spin,
+  .animate-win-symbol,
+  .animate-lamp-pulse {
+    animation: none !important;
+  }
+}

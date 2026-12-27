@@ -1,0 +1,6 @@
+{
+  "name": "Club 2000 Fruitautomaat",
+  "description": "Klassieke Nederlandse Club 2000 online fruitautomaat met onder- en bovenspel, verlicht prijzenwiel, Club-meter en retro Web Audio geluidseffecten.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
